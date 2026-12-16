@@ -1,0 +1,371 @@
+[16.11.2026 15:31] Дауран: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ОБЬЕКТЫЙ</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+      }
+      body {
+        display: flex;
+        min-height: 100vh;
+        background: black;
+      }
+      .main {
+        flex: 1;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        transition: 0.2s;
+      }
+      body.cart-open .main {
+        margin-right: 20vw;
+      }
+      .search {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        border: 1px solid orange;
+        border-radius: 8px;
+      }
+      .catalog {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: orange;
+        border: 1px solid red;
+        border-radius: 8px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .card img {
+        width: 100%;
+        height: 140px;
+        object-fit: contain;
+      }
+      .title {
+        font-size: 14px;
+        font-weight: bold;
+        overflow: hidden;
+      }
+      .btn {
+        background: black;
+        color: orange;
+        border: none;
+        padding: 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .sidebar {
+        width: 20vw;
+        min-width: 250px;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        right: 0;
+        background: orange;
+        border-left: 2px solid black;
+        display: none;
+        flex-direction: column;
+        z-index: 100;
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .cart-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .cart-item {
+        border: 1px solid orange;
+        border-radius: 6px;
+        padding: 10px;
+        background: black;
+        color: orange;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+      }
+      .btn-x {
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        background: none;
+        border: none;
+        color: orange;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .qty button {
+        width: 24px;
+        height: 24px;
+        border: 1px solid orange;
+        background: orange;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .footer {
+        padding: 15px;
+        border-top: 2px solid ;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      .btn-order {
+        background: #000000;
+        color: orange;
+        border: none;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .btnn {
+        background: #dc3545;
+        color: black;
+        border: none;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: orange;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 200;
+      }
+      .modal.open {
+        display: flex;
+      }
+      .modal-box {
+        background: black;
+        width: 90%;
+        color:orange;
+        max-width: 400px;
+        border-radius: 10px;
+        padding: 20px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .modal-box select,
+      .modal-box input {
+        width: 100%;
+        padding: 10px;
+
+        border: 1px solid blue;
+        border-radius: 6px;
+      }
+      .modal-imgs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-height: 150px;
+        overflow-y: auto;
+        padding: 8px;
+        background: orange;
+        border-radius: 6px;
+      }
+      .modal-imgs img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        background: orange;
+        border: 1px solid orange;
+        border-radius: 4px;
+        padding: 4px;
+      }
+    </style>
+</head>
+<body>
+
+    <div class="ОБЬЕКТЫЙ"></div>
+
+
+    <div class="main">
+      <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="Поиск товаров по названию..."
+      />
+      <div id="catalog" class="catalog">Загрузка товаров...</div>
+    </div>
+
+    <aside id="sidebar" class="sidebar">
+      <div id="cartList" class="cart-list"></div>
+      <div class="footer">
+        <div>Итого: <span id="total">0</span> $</div>
+        <button id="openModal" class="btn-order">Оформить</button>
+        <button id="clearCart" class="btnn">Очистить корзину</button>
+      </div>
+    </aside>
+
+    <div id="modal" class="modal">
+      <div class="modal-box">
+        <button id="closeModal" class="btn-x">x</button>
+        <h3>Оформление заказа</h3>
+        <label>Способ получения заказа</label>
+        <select>
+          <option>Самовывоз</option>
+          <option>Доставка курьером</option>
+        </select>
+        <label>Место получения заказа</label>
+        <input
+          type="text"
+          id="address"
+          placeholder="Укажите адрес или пункт выдачи"
+        />
+        <div id="modalImgs" class="modal-imgs"></div>
+        <button id="confirmBtn" class="btn">Подтвердить</button>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        let products = [],
+          cart = [];
+        const catalog = document.getElementById("catalog");
+        const search = document.getElementById("search");
+        const sidebar = document.getElementById("sidebar");
+        const cartList = document.getElementById("cartList");
+        const totalEl = document.getElementById("total");
+        const modal = document.getElementById("modal");
+        const modalImgs = document.getElementById("modalImgs");
+
+        fetch("https://fakestoreapi.com/products")
+          .then((r) => r.json())
+          .then((data) => {
+            products = data;
+            renderCatalog(products);
+          })
+          .catch(() => (catalog.textContent = "Ошибка загрузки FakeStoreAPI"));
+
+        function renderCatalog(list) {
+          catalog.innerHTML = list
+            .map(
+              (p) => `
+          <div class="card">
+            <img src="${p.image}">
+            <div class="title">${p.title}</div>
+            <b>${p.price} $</b>
+            <button class="btn" data-id="${p.id}">В корзину</button>
+          </div>
+        `,
+            )
+            .join("");
+        }
+
+        search.addEventListener("input", () => {
+          const q = search.value.toLowerCase().trim();
+          renderCatalog(
+            products.filter((p) => p.title.toLowerCase().includes(q)),
+          );
+        });
+
+        catalog.addEventListener("click", (e) => {
+          if (!e.target.classList.contains("btn")) return;
+          const p = products.find((x) => x.id === Number(e.target.dataset.id));
+          const item = cart.find((x) => x.id === p.id);
+          item ? item.qty++ : cart.push({ ...p, qty: 1 });
+          renderCart();
+        });
+
+        cartList.addEventListener("click", (e) => {
+          const id = Number(e.target.dataset.id);
+          if (!id) return;
+          const item = cart.find((x) => x.id === id);
+          if (e.target.classList.contains("btn-x"))
+            cart = cart.filter((x) => x.id !== id);
+          if (e.target.classList.contains("plus")) item.qty++;
+          if (e.target.classList.contains("minus")) {
+            item.qty--;
+            if (item.qty <= 0) cart = cart.filter((x) => x.id !== id);
+          }
+          renderCart();
+        });
+
+        function renderCart() {
+          if (!cart.length) {
+            sidebar.classList.remove("open");
+            document.body.classList.remove("cart-open");
+            return;
+          }
+          sidebar.classList.add("open");
+          document.body.classList.add("cart-open");
+          let sum = 0;
+          cartList.innerHTML = cart
+            .map((item) => {
+              sum += item.price * item.qty;
+              return `
+            <div class="cart-item">
+              <button class="btn-x" data-id="${item.id}">x</button>
+              <b style="padding-right:15px">${item.title}</b>
+              <div>${item.price} $ × ${item.qty}</div>
+              <div class="qty">
+                <button class="minus" data-id="${item.id}">-</button>
+                <span>${item.qty}</span>
+                <button class="plus" data-id="${item.id}">+</button>
+                <button id="clearCart" class="btnn">Очистить корзину</button>
+              </div>
+            </div>
+          `;
+            })
+            .join("");
+          totalEl.textContent = sum.toFixed(2);
+        }
+
+        document.getElementById("openModal").onclick = () => {
+          modalImgs.innerHTML = cart
+            .map((i) => `<img src="${i.image}">`)
+            .join("");
+          modal.classList.add("open");
+        };
+
+        document.getElementById("closeModal").onclick = () =>
+          modal.classList.remove("open");
+
+        document.getElementById("confirmBtn").onclick = () => {
+          alert("Заказ оформлен!");
+          cart = [];
+          modal.classList.remove("open");
+          renderCart();
+        };
+      });
+    </script>
+
+</body>
+</html>
